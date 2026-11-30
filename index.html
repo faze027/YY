@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yin Yang Gallery</title>
+<style>
+/* VOICE quiet, architectural · IDEA a model on a plinth at dusk · PICTURE the live 3D model, full bleed · COLOUR night ink + warm LED · TYPE system sans · LAYOUT canvas fills screen, notes in a drawer */
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#111214;color:#efebe3;font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden}
+#wrap{position:fixed;inset:0}
+canvas{display:block;width:100%;height:100%}
+#load{position:fixed;inset:0;display:grid;place-items:center;background:#111214;z-index:9;transition:opacity .8s}
+#load.hide{opacity:0;pointer-events:none}
+#load div{font-weight:500;letter-spacing:.02em;opacity:.8}
+details{position:fixed;right:12px;bottom:12px;max-width:min(380px,calc(100vw - 24px));background:rgba(18,18,22,.78);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:10px 14px;z-index:6}
+summary{cursor:pointer;font-weight:600;min-height:28px;display:flex;align-items:center}
+details p,details li{font-size:13.5px;color:#d8d2c7;margin:.4em 0}
+details ul{padding-left:1.1em;margin:.3em 0}
+@media (prefers-reduced-motion:reduce){#load{transition:none}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.181.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.181.0/examples/jsm/"}}</script>
+</head><body>
+<div id="wrap"><canvas id="c"></canvas></div>
+<div id="load"><div>Building the gallery…</div></div>
+<details><summary>About this design</summary>
+<p>A yin-yang art pavilion on a dark stone podium, reached by an avenue of trees and a grand stair.</p>
+<ul>
+<li><b>Level 0 – immersive room:</b> projection ring and core drum inside the podium, seen through the glass band.</li>
+<li><b>Level 1 – open café &amp; performance lounge:</b> a fully open, covered floor on the black granite deck: curved café bar, lounge sofas, a small stage, a living green wall, the cherry-tree courtyard and the water garden.</li>
+<li><b>Level 2 – upper gallery:</b> the enclosed, lockable art gallery on an oak floor under the white teardrop roof (the yang) with a dark glass skylight that forms the yin-yang dot. The other half is a black granite terrace with a white marble dot, so the whole roof reads as a yin-yang from above.</li>
+<li><b>Circulation:</b> floating spiral ramp with glass rails and LED edges.</li>
+<li><b>Water garden:</b> under the floating upper gallery, a black mirror pool with stepping stones, a sunken fire lounge on a stone island, Japanese maples and a long timber bench. The overhang rests on three slim mirror-polished steel rods that reflect the water and sky.</li>
+<li><b>Grounds:</b> paved plaza ringed with azaleas, a sakura (cherry blossom) avenue with a water channel, cloud-pruned pines, and a black-and-white gravel yin-yang garden.</li>
+<li><b>Entrances:</b> one glass double door per enclosed level, shown open: the immersive level beside the grand stair, and the upper gallery onto its terrace. The middle floor is open on all sides.</li>
+</ul>
+<p>Use the buttons to jump between views, cycle Dusk / Night / Day, and open <b>Lights</b> to recolour the building's LEDs, the ramp and stair lights, the interior and the lamps (with presets and a colour cycle).</p>
+</details>
+<script type="module">
+{
+  const THREE = await import('three');
+  const { OrbitControls } = await import('three/addons/controls/OrbitControls.js');
+  const { EffectComposer } = await import('three/addons/postprocessing/EffectComposer.js');
+  const { RenderPass } = await import('three/addons/postprocessing/RenderPass.js');
+  const { UnrealBloomPass } = await import('three/addons/postprocessing/UnrealBloomPass.js');
+  const { OutputPass } = await import('three/addons/postprocessing/OutputPass.js');
+  const { EXRLoader } = await import('three/addons/loaders/EXRLoader.js');
+  const canvas = document.getElementById('c');
+  Object.assign(window, { THREE, OrbitControls, EffectComposer, RenderPass, UnrealBloomPass, OutputPass, EXRLoader, canvas, width: innerWidth, height: innerHeight, YY_ASSETS: './assets/' });
+  try { await import('./scene.js'); } catch (e) { document.querySelector('#load div').textContent = 'Could not start the 3D view: ' + e.message; throw e; }
+  setTimeout(() => document.getElementById('load').classList.add('hide'), 300);
+}
+</script>
+</body></html>
